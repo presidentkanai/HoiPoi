@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@rainbow-me/rainbowkit": "^2.2.10",
+    "alchemy-sdk": "^3.6.5"
+  }
+}

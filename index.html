@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle NFT Collection Viewer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <style>
+        body { background: #020617; color: #f1f5f9; }
+        .nft-card { background: #1e293b; border: 1px solid #334155; transition: transform 0.2s; }
+        .nft-card:hover { transform: translateY(-5px); border-color: #3b82f6; }
+    </style>
+</head>
+<body class="p-6">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="flex justify-between items-center mb-8 border-b border-slate-800 pb-6">
+            <h1 class="text-2xl font-bold text-white">My Vehicle <span class="text-blue-500">NFT Collection</span></h1>
+            <button id="connectBtn" class="bg-blue-600 hover:bg-blue-500 px-6 py-2 rounded-full font-bold transition">Wallet接続</button>
+        </header>
+
+        <div class="bg-slate-900 p-4 rounded-xl mb-8 flex gap-4 items-end text-sm">
+            <div class="flex-1">
+                <label class="block text-slate-500 mb-1">コントラクトアドレス</label>
+                <input id="addrInput" type="text" value="0xf98D41FB7b89CA3bb9Feb305D73e245F4dA7DB7A" class="w-full bg-slate-800 border border-slate-700 p-2 rounded text-blue-300">
+            </div>
+            <div class="w-32">
+                <label class="block text-slate-500 mb-1">最大表示数</label>
+                <input id="maxCount" type="number" value="5" class="w-full bg-slate-800 border border-slate-700 p-2 rounded">
+            </div>
+            <button id="loadAllBtn" class="bg-white text-slate-900 px-6 py-2 rounded font-bold hover:bg-slate-200 h-10">全取得</button>
+        </div>
+
+        <div id="gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+
+        <div id="loader" class="hidden text-center mt-10 text-slate-500 animate-pulse">データを読み込み中...</div>
+    </div>
+
+    <script>
+        const abi = [
+            "function tokenURI(uint256 tokenId) view returns (string)",
+            "function totalSupply() view returns (uint256)" // 全発行数取得用（コントラクトによる）
+        ];
+        let provider;
+
+        // Wallet接続
+        document.getElementById('connectBtn').onclick = async () => {
+            if (window.ethereum) {
+                await ethereum.request({ method: 'eth_requestAccounts' });
+                provider = new ethers.providers.Web3Provider(window.ethereum);
+                document.getElementById('connectBtn').innerText = "接続済み";
+            } else { alert("MetaMaskをインストールしてください"); }
+        };
+
+        // 全NFT読み込み
+        document.getElementById('loadAllBtn').onclick = async () => {
+            if (!provider) return alert("先にWalletに接続してください");
+            
+            const gallery = document.getElementById('gallery');
+            const loader = document.getElementById('loader');
+            const addr = document.getElementById('addrInput').value;
+            const max = document.getElementById('maxCount').value;
+
+            gallery.innerHTML = ""; 
+            loader.classList.remove('hidden');
+
+            const contract = new ethers.Contract(addr, abi, provider);
+
+            for (let i = 0; i < max; i++) {
+                try {
+                    const uri = await contract.tokenURI(i);
+                    const httpUrl = uri.replace("ipfs://", "https://gateway.pinata.cloud/ipfs/");
+                    const meta = await (await fetch(httpUrl)).json();
+                    
+                    renderNFTCard(meta, i);
+                } catch (e) {
+                    console.log(`Token ID ${i} の取得に失敗、または存在しません`);
+                    break; // エラーが出たらループ終了
+                }
+            }
+            loader.classList.add('hidden');
+        };
+
+        function renderNFTCard(meta, id) {
+            const gallery = document.getElementById('gallery');
+            const imgUrl = meta.image.replace("ipfs://", "https://gateway.pinata.cloud/ipfs/");
+            
+            // 属性（スペック）を短い文字列にまとめる
+            const specs = meta.attributes ? meta.attributes.map(a => `<span class="bg-slate-700 px-2 py-1 rounded text-[10px] mr-1">${a.trait_type}: ${a.value}</span>`).join('') : "";
+
+            const card = document.createElement('div');
+            card.className = "nft-card rounded-2xl overflow-hidden shadow-xl";
+            card.innerHTML = `
+                <img src="${imgUrl}" class="w-full aspect-video object-cover bg-slate-800">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-lg">${meta.name}</h3>
+                        <span class="text-xs text-blue-500 font-mono">ID: ${id}</span>
+                    </div>
+                    <p class="text-xs text-slate-400 line-clamp-2 mb-4">${meta.description}</p>
+                    <div class="flex flex-wrap gap-y-2">
+                        ${specs}
+                    </div>
+                </div>
+            `;
+            gallery.appendChild(card);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "name": "ランドカルリジオンの車検証NFT #LC500h",
+  "description": "レクサス LC500h デジタル車検証です。本NFTは車両のスペックおよび所有権を証明します。",
+  "image": "https://ipfs.io/ipfs/QmdDdSbzESytt4oLeyyKXMu9Fx2E15F8Vt3Y42wX3bVEdj/images/7.gif",
+  "attributes": [
+    {
+      "trait_type":"車検証PDF",
+      "value":"https://ipfs.io/ipfs/QmdDdSbzESytt4oLeyyKXMu9Fx2E15F8Vt3Y42wX3bVEdj/images/6.pdf"
+    },
+    {
+      "trait_type":"自賠責保険証書PDF",
+      "value":"https://ipfs.io/ipfs/QmdDdSbzESytt4oLeyyKXMu9Fx2E15F8Vt3Y42wX3bVEdj/images/5.pdf"
+    },
+    {
+      "trait_type":"CANデータ格納場所URL",
+      "value":"https://opensea.io/"
+    },
+    {
+      "trait_type": "Owner Name",
+      "value": "ランドカルリジオン"
+    },
+    {
+      "trait_type": "Model Number",
+      "value": "5BA-URZ100"
+    },
+    {
+      "trait_type": "Engine Model",
+      "value": "2UR-GSE"
+    },
+    {
+      "trait_type": "Body Type",
+      "value": "Coupe"
+    },
+    {
+      "display_type": "number",
+      "trait_type": "Vehicle Weight",
+      "value": 2050,
+      "suffix": "kg"
+    },
+    {
+      "display_type": "number",
+      "trait_type": "Gross Vehicle Weight",
+      "value": 2160,
+      "suffix": "kg"
+    },
+    {
+      "display_type": "number",
+      "trait_type": "Length",
+      "value": 477,
+      "suffix": "cm"
+    },
+    {
+      "display_type": "number",
+      "trait_type": "Width",
+      "value": 192,
+      "suffix": "cm"
+    },
+    {
+      "display_type": "number",
+      "trait_type": "Height",
+      "value": 135,
+      "suffix": "cm"
+    }
+  ]
+}
