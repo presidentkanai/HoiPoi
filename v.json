@@ -1,0 +1,65 @@
+{
+    "name": "大輔の車検証NFT #VELLFIRE",
+    "description": "トヨタ ヴェルファイア仕様のデジタル車検証です。本NFTは車両のスペックおよび所有権を証明します。",
+    "image": "https://ipfs.io/ipfs/QmPNCHcnUJKNuqGqos9XKqhxhuwUPfCwJ4yUc9wNBAptdx/images/QR3.gif",
+    "attributes": [
+      {
+        "trait_type": "車検証PDF",
+        "value": "https://ipfs.io/ipfs/QmPNCHcnUJKNuqGqos9XKqhxhuwUPfCwJ4yUc9wNBAptdx/images/6.pdf"
+      },
+      {
+        "trait_type": "自賠責保険証書PDF",
+        "value": "https://ipfs.io/ipfs/QmPNCHcnUJKNuqGqos9XKqhxhuwUPfCwJ4yUc9wNBAptdx/images/5.pdf"
+      },
+      {
+        "trait_type": "CANデータ格納場所URL",
+        "value": "https://opensea.io/"
+      },
+      {
+        "trait_type": "Owner Name",
+        "value": "大輔"
+      },
+      {
+        "trait_type": "Model Number",
+        "value": "TAHA40W"
+      },
+      {
+        "trait_type": "Engine Model",
+        "value": "T24A-FTS"
+      },
+      {
+        "trait_type": "Body Type",
+        "value": "Box-type"
+      },
+      {
+        "display_type": "number",
+        "trait_type": "Vehicle Weight",
+        "value": 2180,
+        "suffix": "kg"
+      },
+      {
+        "display_type": "number",
+        "trait_type": "Gross Vehicle Weight",
+        "value": 2565,
+        "suffix": "kg"
+      },
+      {
+        "display_type": "number",
+        "trait_type": "Length",
+        "value": 499,
+        "suffix": "cm"
+      },
+      {
+        "display_type": "number",
+        "trait_type": "Width",
+        "value": 185,
+        "suffix": "cm"
+      },
+      {
+        "display_type": "number",
+        "trait_type": "Height",
+        "value": 194,
+        "suffix": "cm"
+      }
+    ]
+  }
