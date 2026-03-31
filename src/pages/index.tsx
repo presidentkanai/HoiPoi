@@ -5,7 +5,7 @@ import { Alchemy, Network } from 'alchemy-sdk';
 
 // 🌟 Alchemyの設定
 const settings = {
-  apiKey: "YZDMzidi9ZrZYerpOncqg", // ここだけ書き換えてください！
+  apiKey: "YZDMzidi9ZrZYerpOncqg", 
   network: Network.MATIC_AMOY,
 };
 const alchemy = new Alchemy(settings);
@@ -162,6 +162,13 @@ export default function Home() {
   // --- NFTカードの描画パーツ ---
   const renderNFTCard = (nft: any, index: number, isLarge: boolean = false) => {
     const metadata = nft.raw?.metadata || nft.rawMetadata || {};
+
+    // 🌟 ここが今回の変更ポイント！ 🌟
+    // メタデータの中身が空っぽ（取得できなかった場合）は、ここで処理を止めて何も表示しない（nullを返す）
+    if (Object.keys(metadata).length === 0) {
+      return null;
+    }
+
     const description = metadata.description || "説明文がありません。";
     const imageHeight = isLarge ? '450px' : '250px'; 
     const fontSizeTitle = isLarge ? '28px' : '20px'; 
@@ -181,7 +188,7 @@ export default function Home() {
           <h3 style={{ margin: '0 0 5px 0', fontSize: fontSizeTitle }}>{nft.name || "名前なし"}</h3>
           <p style={{ margin: 0, fontSize: isLarge ? '14px' : '12px', color: '#888', marginBottom: '15px' }}>{nft.contract.name}</p>
 
-          {/* 🌟 説明の上に1行ずつコントラクトとIDを表示するコーナー 🌟 */}
+          {/* 説明の上に1行ずつコントラクトとIDを表示するコーナー */}
           <div style={{ marginBottom: '15px', padding: '10px', backgroundColor: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0', fontSize: '11px', color: '#475569', wordBreak: 'break-all' }}>
             <div style={{ marginBottom: '4px' }}>
               <span style={{ fontWeight: 'bold', color: '#334155' }}>Contract:</span> {nft.contract.address}
@@ -270,6 +277,9 @@ export default function Home() {
              {/* 一覧表示 */}
              <button onClick={fetchMyNFTs} style={{ padding: '15px 30px', fontSize: '18px', backgroundColor: '#0070f3', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', marginBottom: '30px', fontWeight: 'bold' }}>自分のNFT一覧を表示する！</button>
              {loading && <p style={{ fontSize: '18px' }}>NFTを探しています... 🔍</p>}
+             
+             {/* 🌟 一覧表示のグリッド 🌟 */}
+             {/* メタデータが空のNFTは null を返すため、自動的にスキップされて綺麗に表示されます */}
              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '25px', textAlign: 'left' }}>
                {nfts.map((nft, i) => renderNFTCard(nft, i, false))}
              </div>
@@ -352,7 +362,6 @@ export default function Home() {
             <button onClick={() => setSelectedNft(null)} style={{ position: 'absolute', top: '20px', right: '20px', width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(0,0,0,0.1)', border: 'none', fontSize: '24px', cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1001, color: '#333' }}>×</button>
             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
               <div style={{ flex: '1 1 500px', backgroundColor: '#000', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '500px' }}>
-                {/* 🌟 ここでも最強の画像取得関数を使っています！ */}
                 <img src={resolveImageUrl(selectedNft)} alt={selectedNft.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
               </div>
               <div style={{ flex: '1 1 400px', padding: '40px' }}>
